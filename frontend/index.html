@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expenses Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">₹</div>
+        <div>
+          <h1>Personal Expenses Tracker</h1>
+          <p>Track your income, expenses, and savings seamlessly</p>
+        </div>
+      </div>
+      <div class="date-chip" id="today-chip">Dec 18, 2026</div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Balance</span>
+        <div class="stat-row">
+          <h2 id="balance">₹0.00</h2>
+          <span class="pill pill-neutral">+12.4%</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Total Income</span>
+        <div class="stat-row">
+          <h2 id="total-income">₹0.00</h2>
+          <span class="pill pill-green">↗</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Total Expenses</span>
+        <div class="stat-row">
+          <h2 id="total-expense">₹0.00</h2>
+          <span class="pill pill-red">↘</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Savings Rate</span>
+        <div class="stat-row">
+          <h2 id="savings-rate">0.0%</h2>
+        </div>
+        <div class="meter">
+          <div class="meter-fill" id="savings-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="card form-card">
+        <h3>Add New Transaction</h3>
+        <form id="tx-form">
+          <label for="title">Description / Title</label>
+          <input id="title" type="text" placeholder="Grocery shopping at Supermarket" required />
+
+          <div class="two-col">
+            <div>
+              <label for="amount">Amount</label>
+              <input id="amount" type="number" step="0.01" min="0.01" placeholder="2450.00" required />
+            </div>
+            <div>
+              <label>Transaction Type</label>
+              <div class="segmented">
+                <button type="button" id="type-expense" class="seg-btn active">Expense</button>
+                <button type="button" id="type-income" class="seg-btn">Income</button>
+              </div>
+            </div>
+          </div>
+
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Food">Food & Groceries</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="date">Date</label>
+          <input id="date" type="date" required />
+
+          <button type="submit" class="submit-btn">+ Add Transaction</button>
+        </form>
+
+        <div class="breakdown">
+          <h4>Category Breakdown</h4>
+          <div class="breakdown-row">
+            <div class="donut-box">
+              <canvas id="breakdown-chart"></canvas>
+            </div>
+            <ul id="breakdown-list" class="breakdown-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-toolbar">
+          <h3>Recent Transactions</h3>
+          <div class="filters">
+            <select id="filter-category">
+              <option value="All">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Salary">Salary</option>
+              <option value="Other">Other</option>
+            </select>
+            <input id="search-input" type="search" placeholder="Search" />
+            <div class="range-inputs">
+              <input id="start-date" type="date" />
+              <span>→</span>
+              <input id="end-date" type="date" />
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th class="right">Amount</th>
+                <th class="center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
