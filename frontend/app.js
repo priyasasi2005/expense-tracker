@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://expense-tracker-5b6k.onrender.com";
 const PALETTE = ["#10b981", "#3b82f6", "#ef4444", "#f59e0b", "#8b5cf6", "#06b6d4", "#6b7280"];
 
 let selectedType = "expense";
